@@ -1,0 +1,17 @@
+replicaCount: 3
+
+image:
+  pullPolicy: Always
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+config:
+  FLASK_ENV: "production"
+  APP_DEBUG: "false"
+  LOG_LEVEL: "warn"

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: flask-platform
+description: Multi-environment Helm chart for a Flask service with ConfigMap, Secret, health probes, and checksum rollouts
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

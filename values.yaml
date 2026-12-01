@@ -1,0 +1,27 @@
+replicaCount: 1
+image:
+  repository: ghcr.io/aslamkj/flask-platform
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 5000
+probes:
+  livenessPath: /healthz
+  readinessPath: /readyz
+  initialDelaySeconds: 10
+  periodSeconds: 15
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+config:
+  FLASK_ENV: "production"
+  APP_DEBUG: "false"
+  LOG_LEVEL: "info"
+secret:
+  SECRET_KEY: "change-me-in-real-clusters"

@@ -1,0 +1,7 @@
+1. Release "{{ .Release.Name }}" has been deployed into namespace "{{ .Release.Namespace }}".
+
+2. Check rollout status:
+   kubectl rollout status deployment/{{ include "flask-platform.fullname" . }} -n {{ .Release.Namespace }}
+
+3. Forward a local port to test the Flask service:
+   kubectl port-forward svc/{{ include "flask-platform.fullname" . }} 8080:{{ .Values.service.port }} -n {{ .Release.Namespace }}

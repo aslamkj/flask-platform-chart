@@ -1,0 +1,14 @@
+replicaCount: 1
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 150m
+    memory: 128Mi
+
+config:
+  FLASK_ENV: "development"
+  APP_DEBUG: "true"
+  LOG_LEVEL: "debug"
