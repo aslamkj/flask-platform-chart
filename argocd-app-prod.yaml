@@ -1,0 +1,35 @@
+﻿apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: flask-platform-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/aslamkj/flask-platform-chart.git
+    targetRevision: main
+    path: .
+    helm:
+      valueFiles:
+        - values-prod.yaml
+      parameters:
+        - name: image.repository
+          value: mendhak/http-https-echo
+        - name: image.tag
+          value: "31"
+          forceString: true
+        - name: service.targetPort
+          value: "8080"
+        - name: probes.livenessPath
+          value: /
+        - name: probes.readinessPath
+          value: /
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: flask-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
