@@ -2,8 +2,7 @@
 
 image:
   repository: ghcr.io/aslamkj/flask-platform-app
-  tag: "sha-b25b509"
-
+  tag: "sha-f667c05"
 resources:
   requests:
     cpu: 50m
