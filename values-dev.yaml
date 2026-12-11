@@ -1,4 +1,8 @@
-replicaCount: 1
+﻿replicaCount: 1
+
+image:
+  repository: ghcr.io/aslamkj/flask-platform-app
+  tag: "sha-b25b509"
 
 resources:
   requests:
